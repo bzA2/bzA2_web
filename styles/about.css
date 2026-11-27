@@ -18,6 +18,8 @@ html[theme='dark'] {
         width: 100%;
 
         .ititle {
+            display: block;
+            margin: 0 auto;
             font-weight: bolder;
             width: fit-content;
             border-bottom: 5px solid ;
@@ -30,37 +32,38 @@ html[theme='dark'] {
         display: flex;
         flex-direction: column;
         margin-top: 30px;
+        text-align: center;
 
         .nickname {
-            font-size: 48px;
+            font-size: 85px;
             font-weight: bolder;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            flex: 1;
 
-            .alia {
-                color: var(--text-color-third);
-                font-size: 32px;
-                flex: 1;
+            #txt_bz, #txt_A2 {
+                font-size: inherit;
+                display: inline-block;
+            }
+
+            #txt_A2 {
+                background-image: linear-gradient(to right, var(--blue), #f5116c);
+                color: transparent;
+                background-clip: text;
             }
         }
 
         @media screen and (max-width: 800px) {
             .nickname {
-                font-size: 38px;
-
-                .alia {
-                    font-size: 25px;
-                }
+                font-size: 63px;
             }
         }
     }
 
     .intro_content {
-        margin-top: 40px;        
+        margin-top: 40px;  
+        text-align: center;   
 
         h2 {
+            display: block;
+            margin: 0 auto;
             position: relative;
             width: fit-content;
             margin-block-end: 3px;
@@ -72,10 +75,15 @@ html[theme='dark'] {
         }
 
         .content, a {
-            margin-block-start: 20px;
-            margin-block-end: 20px;
-            letter-spacing: 3px;
+            margin-block: 0;
+            line-height: 40px;
+            letter-spacing: 2px;
             font-size: 15px;
+        }
+
+        .content {
+            display: block;
+            margin: 0 auto;
         }
 
         a {

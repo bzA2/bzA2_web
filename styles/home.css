@@ -18,8 +18,6 @@ html[theme='dark'] {
     top: 0;
     left: 0;
     opacity: .4;
-    background-image: radial-gradient(var(--spot) 40%, transparent 40%);
-    background-size: 5px 5px;
 
     #grid_bg {
         width: 100%;
@@ -27,12 +25,23 @@ html[theme='dark'] {
         position: absolute;
         left: 0;
         top: 0;
-        z-index: -1;
+        z-index: -2;
         background-image:
             linear-gradient(to right, var(--blue) 1.5px, transparent 1.5px),
             linear-gradient(to bottom, var(--blue) 1.5px, transparent 1.5px);
         background-size: 15vh 15vh;
         background-position: center center;
+    }
+
+    .bgv {
+        position: absolute;
+        left: 50vw;
+        top: 50vh;
+        width: 100vw;
+        height: 100vh;
+        transform: translate(-50vw, -50vh);
+        object-fit: cover;
+        z-index: -3;
     }
 }
 
@@ -75,6 +84,17 @@ html[theme='dark'] {
         padding-bottom: calc(3vw - 20px);
         box-sizing: border-box;
 
+        #spot_bg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1;
+            background-image: radial-gradient(var(--spot) 40%, transparent 40%);
+            background-size: 2px 2px;
+        }
+
         #mid_block {
             box-sizing: border-box;
             width: 100%;
@@ -99,18 +119,23 @@ html[theme='dark'] {
             padding: 2px;
             box-sizing: border-box;
             user-select: none;
+            margin-block: 0;
+            margin-top: 10px;
         }
 
         .hello_greet {
             font-size: 43px;
             display: inline-block;
+            margin-block: 0;
+            margin-top: 20px;
+            margin-bottom: 10px;
 
             @media screen and (max-width: 800px) {
-                font-size: 34px;
+                font-size: 30px;
             }
 
             .names_typed {
-                font-size: 43px;
+                font-size: inherit;
                 color: var(--blue);
                 position: relative;
 
@@ -166,114 +191,6 @@ html[theme='dark'] {
 
                     &::before {
                         width: 100%;
-                    }
-                }
-            }
-        }
-
-        .latest {
-            margin-top: 10px;
-            padding: 10px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            background-color: var(--background-color-opacity3);
-            color: var(--background-color);
-            width: 88%;
-
-            @media screen and (max-width: 800px) {
-                width: 100%;
-            }
-
-            .l_head {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-
-                .l_text {
-                    font-size: 18px;
-                    flex: 1;
-                }
-
-                a {
-                    text-decoration: none;
-                }
-
-                .watch {
-                    color: var(--text-color);
-                    background-color: var(--background-color);
-                    font-size: 17px;
-                    padding: 5px;
-                    margin-left: 10px;
-                    box-sizing: border-box;
-                    transition: opacity .3s cubic-bezier(0.00, 0.37, 0.61, 0.99);
-                    user-select: none;
-
-                    &:hover {
-                        opacity: .7;
-                    }
-                }
-            }
-
-            .latest_info {
-                margin-top: 10px;
-                display: flex;
-                flex-direction: row;
-                flex: 1;
-                justify-content: center;
-
-                .img_bg {
-                    width: 160px;
-                    height: 90px;
-                    background-color: #505050;
-                    animation: flash .3s infinite;
-
-                    img {
-                        width: 100%;
-                        object-fit: cover;
-                        user-select: none;
-                        transition: opacity .3s;
-                    }
-                }
-
-                .work_info {
-                    margin-left: 20px;
-                    display: flex;
-                    flex-direction: column;
-                    
-                    .work_title {
-                        letter-spacing: 3px;
-                        font-weight: bolder;
-                        display: -webkit-box;
-                        -webkit-box-orient: vertical;
-                        text-overflow: ellipsis;
-                        -webkit-line-clamp: 2;
-                        font-size: 17px;
-                        overflow: hidden;
-                    }
-
-                    .work_date {
-                        font-size: 15px;
-                        opacity: .8;
-                    }
-                }
-
-                @media screen and (max-width: 800px) {
-                    img {
-                        width: 112px;
-                        height: 63px;
-                    }
-
-                    .work_info {
-                        margin-left: 10px;
-
-                        .work_title {
-                            font-size: 12px;
-                        }
-
-                        .work_date {
-                            font-size: 12px;
-                        }
                     }
                 }
             }

@@ -2,9 +2,10 @@ import { change_theme } from "./theme.js"
 
 const get_theme = () => document.documentElement.getAttribute("theme") === "light"
 
-// 注：因为主页这里换主题不仅换配色，还得重新换图标
 const on_change_theme = () => {
     change_theme()
+    $((get_theme() ? "#bgv_dark" : "#bgv_light")).hide()
+    $((get_theme() ? "#bgv_light" : "#bgv_dark")).show()
 }
 
 const typed = new Typed('.names_typed', {
@@ -17,6 +18,7 @@ const typed = new Typed('.names_typed', {
 $(document).ready(async () => {
     $("#loading").hide()
     $("#home").show()
+    $((get_theme() ? "#bgv_dark" : "#bgv_light")).hide()
 })
 
 $("#themebtn").click(on_change_theme)

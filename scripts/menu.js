@@ -1,26 +1,22 @@
-const menu_wd = () => (innerWidth >= 800 ? "40%" : "100%")
-
-const menu_bg_ani = gsap.fromTo(
+let menu_bg_ani = gsap.fromTo(
     "#menu_bg", 
     { opacity: 0 },
     { opacity: 1, duration: 0.3, ease: "expo.out" }
 )
-const menu_bg_ani_rev = gsap.fromTo(
+let menu_bg_ani_rev = gsap.fromTo(
     "#menu_bg", 
     { opacity: 1 },
     { opacity: 0, duration: 0.3, ease: "expo.out" }
 )
 
-const menu_ani = gsap.fromTo(
+let menu_ani = gsap.from(
     "#menu_list", 
-    { width: 0 },
-    { width: menu_wd(), duration: 0.7, ease: "expo.out" }
+    { width: "0%", duration: 0.7, ease: "expo.out" }
 )
 
-const menu_ani_rev = gsap.fromTo(
+let menu_ani_rev = gsap.to(
     "#menu_list", 
-    { width: menu_wd() },
-    { width: 0, duration: 0.7, ease: "expo.out" }
+    { width: "0%", duration: 0.7, ease: "expo.out" }
 )
 
 const toggle_menu = async () => {
