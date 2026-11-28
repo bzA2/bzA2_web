@@ -16,8 +16,11 @@
     <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/index.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/font.min.css">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollToPlugin.min.js"></script>
     <script defer src="/scripts/home.js" type="module"></script>
     <script defer src="/scripts/theme.js" type="module"></script>
+    <script defer src="/scripts/topbt.js"></script>
 </head>
 <body>
     <noscript>
@@ -37,14 +40,17 @@
     <div id="loading">
         <span id="loading_txt">\(z_Z)/</span>
     </div>
+    <button id="topbt" style="display: none;">
+        <span class="mdi mdi-arrow-up"></span>
+    </button>
     <div id="home_background">
+        <div id="spot_bg"></div>
         <div id="grid_bg"></div>
         <video src="/assets/bg/bg_light.mp4" autoplay muted loop disablepictureinpicture id="bgv_light" class="bgv"></video>
         <video src="/assets/bg/bg_dark.mp4" autoplay muted loop disablepictureinpicture id="bgv_dark" class="bgv"></video>
     </div>
     <div id="home" style="display: none;">
         <div id="home_middleground">
-            <div id="spot_bg"></div>
             <div id="mid_block"></div>
         </div>
         <div class="greeting">

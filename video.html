@@ -14,9 +14,11 @@
     <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/index.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/font.min.css">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollToPlugin.min.js"></script>
     <script src="/scripts/video.js" type="module" defer></script>
     <script src="/scripts/theme.js" type="module" defer></script>
     <script src="/scripts/menu.js" defer></script>
+    <script defer src="/scripts/topbt.js"></script>
 </head>
 <body>
     <noscript>
@@ -34,12 +36,15 @@
             <a class="actived">视频</a>
             <a href="/log">网站公告/日志</a>
         </div>
-        <button id="themebtn" class="icon">
+        <button id="themebtn" class="onmenu_btn">
             <span class="mdi mdi-brightness-6"></span>
         </button>
     </div>
     <button id="menubt">
         <span class="mdi mdi-menu icon"></span>
+    </button>
+    <button id="topbt" style="display: none;">
+        <span class="mdi mdi-arrow-up"></span>
     </button>
     <template id="video_card">
         <a href="">

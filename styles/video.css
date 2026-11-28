@@ -74,7 +74,7 @@ html[theme='dark'] {
     .title {
         font-size: 14px;
         letter-spacing: 1px;
-        transition: color .3s cubic-bezier(0.00, 0.37, 0.61, 0.99);
+        transition: color .7s cubic-bezier(0.12, 0.92, 0.28, 0.99);
         display: -webkit-box;
         -webkit-box-orient: vertical;
         text-overflow: ellipsis;
@@ -87,7 +87,7 @@ html[theme='dark'] {
     .date {
         font-size: 12px;
         color: var(--text-color-second);
-        transition: color .3s cubic-bezier(0.00, 0.37, 0.61, 0.99);
+        transition: color .7s cubic-bezier(0.12, 0.92, 0.28, 0.99);
     }
 
     &::before {
@@ -99,7 +99,7 @@ html[theme='dark'] {
         height: 100%;
         background-color: var(--blue);
         z-index: -1;
-        transition: width .3s cubic-bezier(0.00, 0.37, 0.61, 0.99);
+        transition: width .7s cubic-bezier(0.12, 0.92, 0.28, 0.99);
     }
 
     &:hover {

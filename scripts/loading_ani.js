@@ -1,0 +1,1 @@
+export const loading_ani = gsap.to("#loading", { y: "100%", duration: 0.7, ease: "expo.out", delay: 0.5 })

@@ -14,9 +14,11 @@
     <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/index.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/font.min.css">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollToPlugin.min.js"></script>
     <script defer src="/scripts/theme.js" type="module"></script>
     <script defer src="/scripts/menu.js"></script>
-    <script defer src="/scripts/about.js"></script>
+    <script defer src="/scripts/topbt.js"></script>
+    <script defer src="/scripts/about.js" type="module"></script>
 </head>
 <body>
     <noscript>
@@ -33,14 +35,16 @@
             <a href="https://www.bilibili.com/opus/1238886022405685285">我的OC</a>
             <a href="/video">视频</a>
             <a href="/log">网站公告/日志</a>
-            
         </div>
-        <button id="themebtn" class="icon">
+        <button id="themebtn" class="onmenu_btn">
             <span class="mdi mdi-brightness-6"></span>
         </button>
     </div>
     <button id="menubt">
         <span class="mdi mdi-menu icon"></span>
+    </button>
+    <button id="topbt" style="display: none;">
+        <span class="mdi mdi-arrow-up"></span>
     </button>
     <div id="intro_area" style="display: none;">
         <div class="ititle_container">
@@ -63,8 +67,7 @@
             <br>
             <p class="content">本网站由毕泽A2本人设计与开发</p>
             <p class="content">这个网站使用<a href="https://pages.dev">Cloudflare Pages</a>进行托管</p>
-            <p class="content">若你在访问本网站时遇到了各种问题，请前往社交平台私信向我报告</p>
-            <p class="content">本网站优先适配电脑端的基于Chromium的浏览器，建议在电脑上的Chromium内核浏览器访问，手机端及非Chromium内核浏览器无法完全适配</p>
+            <p class="content">若你在访问本网站时遇到了各种问题，请前往<a onclick="gsap.to(window, { duration: 0.8, scrollTo: '#sm', ease: 'expo.out' })">社交平台</a>私信向我报告</p>
         </div>
         <div class="intro_content">
             <h2>使用工具</h2>
@@ -85,7 +88,7 @@
         <div class="terms">
             <span class="tt">内容使用条款</span>
             <ul class="tu">
-                <li class="ti">凡是以任何形式搬运我的作品的（包括搬运到其他平台，或在你的网站中引用），都必须要经过我的授权，你可以在<a href="#sm">本页的社交平台板块</a>中找到并联系我以获得授权。若您未经过我的授权私自搬运了我的作品，我会要求您尽快下架相关视频。</li>
+                <li class="ti">凡是以任何形式搬运我的作品的（包括搬运到其他平台，或在你的网站中引用），都必须要经过我的授权，你可以在<a onclick="gsap.to(window, { duration: 0.8, scrollTo: '#sm', ease: 'expo.out' })">本页的社交平台板块</a>中找到并联系我以获得授权。若您未经过我的授权私自搬运了我的作品，我会要求您尽快下架相关视频。</li>
                 <li class="ti">我的作品即使能搬运，但请勿作为商业用途（尤其是倒卖），一旦发现我会零容忍处理。</li>
                 <li class="ti">使用我的公用免费素材时，您只需标注素材原作者（我），无需得到授权。请注意共用免费素材不可用于商用（如倒卖），一旦发现我将会举报。</li>
                 <li class="ti">你可以对我的OC进行同人创作，并且我本人也特别鼓励这种创作，但请勿对我的OC设定进行改编（如私设、半改，尤其是半改）。</li>

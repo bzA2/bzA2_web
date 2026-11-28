@@ -44,7 +44,7 @@ html[theme='dark'] {
             }
 
             #txt_A2 {
-                background-image: linear-gradient(to right, var(--blue), #f5116c);
+                background-image: linear-gradient(to right, var(--blue), #797791);
                 color: transparent;
                 background-clip: text;
             }
@@ -88,6 +88,7 @@ html[theme='dark'] {
 
         a {
             color: var(--blue);
+            text-decoration: underline;
         }
     }
 
@@ -121,6 +122,7 @@ html[theme='dark'] {
 
         a {
             color: var(--blue);
+            text-decoration: underline;
         }
     }
 }

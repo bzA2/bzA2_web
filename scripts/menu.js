@@ -1,23 +1,27 @@
-let menu_bg_ani = gsap.fromTo(
-    "#menu_bg", 
-    { opacity: 0 },
-    { opacity: 1, duration: 0.3, ease: "expo.out" }
-)
-let menu_bg_ani_rev = gsap.fromTo(
-    "#menu_bg", 
-    { opacity: 1 },
-    { opacity: 0, duration: 0.3, ease: "expo.out" }
-)
+let ani_tl1 = gsap.timeline()
+ani_tl1
+    .fromTo(
+        "#menu_bg", 
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "expo.out" }
+    )
+    .from(
+        "#menu_list", 
+        { width: "0%", duration: 0.7, ease: "expo.out" }
+    )
 
-let menu_ani = gsap.from(
-    "#menu_list", 
-    { width: "0%", duration: 0.7, ease: "expo.out" }
-)
-
-let menu_ani_rev = gsap.to(
-    "#menu_list", 
-    { width: "0%", duration: 0.7, ease: "expo.out" }
-)
+let ani_tl2 = gsap.timeline()
+ani_tl2
+    .fromTo(
+        "#menu_list", 
+        { width: "40%" },
+        { width: "0%", duration: 0.7, ease: "expo.out" }
+    )
+    .fromTo(
+        "#menu_bg", 
+        { opacity: 1 },
+        { opacity: 0, duration: 0.3, ease: "expo.out" }
+    )
 
 const toggle_menu = async () => {
     if (gsap.isTweening("#menu_bg") || gsap.isTweening("#menu_list")) return
@@ -25,13 +29,13 @@ const toggle_menu = async () => {
     if ($("#menu_bg").css("display") === "none") {
         $("#menu_bg").show()
         $("#menu_list").show()
-        await menu_bg_ani.seek(0).play()
-        await menu_ani.seek(0).play()
+        $("#menubt").removeClass("icon").addClass("onmenu_btn")
+        await ani_tl1.seek(0).play()
     } else {
-        await menu_ani_rev.seek(0).play()
-        await menu_bg_ani_rev.seek(0).play()
+        await ani_tl2.seek(0).play()
         $("#menu_list").hide()
         $("#menu_bg").hide()
+        $("#menubt").removeClass("onmenu_btn").addClass("icon")
     }
 }
 

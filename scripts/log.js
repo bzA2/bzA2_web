@@ -1,5 +1,8 @@
 import { get_data } from "./get_data.js"
 import { change_theme } from "./theme.js"
+import { loading_ani } from "./loading_ani.js"
+
+gsap.registerPlugin(ScrollToPlugin) 
 
 let data = []
 
@@ -22,8 +25,9 @@ const load = async () => {
 
 $(document).ready(async () => {
     await load()
-    $("#loading").hide()
     $("#log_page").show()
+    await loading_ani.play()
+    $("#loading").hide()
 })
 
 // 检测主题切换按钮
